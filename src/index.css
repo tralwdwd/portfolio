@@ -1,0 +1,20 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+:root {
+	--font-sans: "Google Sans Flex Variable", sans-serif;
+
+	--color-accent: #4c5c92;
+	--color-accent-hover: #5b6daa;
+    --color-accent-active: #414f7d;
+
+	--color-secondary: #252525;
+	--color-secondary-hover: #333333;
+    --color-secondary-active: #1c1c1c;
+
+    --color-surface: #1e1e1e;
+}
+
+button:focus {
+	outline: none;
+}
