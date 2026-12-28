@@ -7,29 +7,34 @@ import { ProjectsPage } from "@pages/projects";
 import { createBrowserRouter, RouterProvider } from "react-router";
 
 const router = createBrowserRouter([
-	{
-		Component: Layout,
-        ErrorBoundary,
-		children: [
-			{
-				index: true,
-				Component: HomePage,
-			},
-			{
-				path: "/projects",
-				Component: ProjectsPage,
-			},
-			{
-				path: "/project/:id",
-				loader: projectLoader,
-				Component: ProjectPage,
-			},
-			{
-				path: "*",
-				Component: NotFoundPage,
-			},
-		],
-	},
+    {
+        Component: Layout,
+        path: "*",
+        children: [
+            {
+                ErrorBoundary,
+                children: [
+                    {
+                        index: true,
+                        Component: HomePage,
+                    },
+                    {
+                        path: "projects",
+                        Component: ProjectsPage,
+                    },
+                    {
+                        path: "project/:id",
+                        loader: projectLoader,
+                        Component: ProjectPage,
+                    },
+                    {
+                        path: "*",
+                        Component: NotFoundPage,
+                    },
+                ],
+            },
+        ],
+    },
 ]);
 
 export function App() {

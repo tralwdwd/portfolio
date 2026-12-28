@@ -8,7 +8,7 @@ export function projectLoader({ params }: LoaderFunctionArgs) {
     const project = ContentUtils.getProject(id!);
 
     if (!project)
-        return new Response("Project not found.", { status: 404 });
+        throw new Response("Project not found.", { status: 404 });
 
     return project;
 }
